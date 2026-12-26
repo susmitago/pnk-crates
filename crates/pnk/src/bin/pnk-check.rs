@@ -27,7 +27,8 @@ fn usage() -> &'static str {
   pnk-check diff-impact <kit.pnk> <current_pack_dir> [--root-key <hex_or_toml>] [--date <YYYY-MM-DD>]
   pnk-check verify-delegations <delegations.toml> <root_pub_hex_or_toml> [--date <YYYY-MM-DD>]
   pnk-check verify-revocations <revocations.toml> <root_pub_hex_or_toml>
-  pnk-check verify-cert <kit.cert> <root_pub_hex_or_toml> [--date <YYYY-MM-DD>]"
+  pnk-check verify-cert <kit.cert> <root_pub_hex_or_toml> [--date <YYYY-MM-DD>]
+  pnk-check --help | --version"
 }
 
 #[derive(Serialize)]
@@ -270,6 +271,18 @@ fn run() -> Result<String, PnkError> {
 }
 
 fn main() -> ExitCode {
+    // Text for a person, not an answer: only these two print no JSON.
+    match std::env::args().nth(1).as_deref() {
+        Some("--help" | "-h") => {
+            println!("{}", usage());
+            return ExitCode::SUCCESS;
+        }
+        Some("--version" | "-V") => {
+            println!("pnk-check {}", env!("CARGO_PKG_VERSION"));
+            return ExitCode::SUCCESS;
+        }
+        _ => {}
+    }
     match run() {
         Ok(json) => {
             println!("{json}");

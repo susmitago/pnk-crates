@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org). What stays the same within 1.x is in the [README](README.md#what-1x-promises).
 
+## Unreleased
+
+- `pnk-check --help` and `pnk-check --version`. Both ended as a usage error. The README says what each command does.
+
 ## 1.0.0 (2026-12-24)
 
 The first stable version. Since the commit Peanuts Native 0.2.3 was developed with (16a0e99):

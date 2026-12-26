@@ -99,6 +99,19 @@ Changes are in [CHANGELOG.md](CHANGELOG.md). A program names the tag it builds w
 - `crates/pnk`: unified top-level `.pnk` v1 loader (`pnk::load`, `PnkKit`), high-level FFI/CLI entry points (`pnk::ops`: `probe_kit_*`, `install_kit_file`, `compile_profile_file`, `diff_kit_impact_files`), and the `pnk-check` CLI binary.
 - `crates/pnk-keys`: `pnk-keys` CLI for encrypted Ed25519 keys and the root-signed `delegations.toml`, `revocations.toml` and `kit.cert` documents, plus `scripts/create-master-key.ps1` / `.sh` for the one-time offline root key.
 
+## The pnk-check command
+
+`pnk-check` answers on standard output with one JSON object and exit status 0. A refusal goes to standard error, also as JSON with a `code`, with exit
+status 1. `pnk-check --help` lists the arguments.
+
+| Command | What it does |
+|---|---|
+| `probe` | reads a kit and says what it holds and what trust it has |
+| `install` | checks a kit and unpacks it to a folder |
+| `compile-profile` | writes `profile.bin` from a `runtime.toml` |
+| `diff-impact` | says what an update to a kit asks to be built again |
+| `verify-delegations`, `verify-revocations`, `verify-cert` | check a signed document against the root key |
+
 ## Verification
 
 ```sh
